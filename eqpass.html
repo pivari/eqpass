@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EqPass v2.2 (Equation Password)</title>
+  <meta name="description" content="EqPass v2.2 is an installable offline-capable PWA generating memorable passwords formatted as true mathematical equalities (LHS = RHS) in the selected language (with optional 2-language mixing), strength index, detailed robustness analysis, estimated entropy, brute-force estimates, silent copy, and local temporary QR transfer.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Irene and Fabrizio — pivari.com">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EqPass">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EqPass — mathfest.it">
+  <meta property="og:title" content="EqPass v2.2 (Equation Password PWA)">
+  <meta property="og:description" content="Installable PWA generating memorable passwords formatted as true mathematical equalities (LHS = RHS) in single-language default or optional 2-language mixing, with strength index, entropy, and local zero-network QR transfer.">
+  <meta property="og:url" content="https://mathfest.it/eqpass.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:image" content="./eqpass-og.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="1=ONE EqPass — Equation Password Generator (4+4+4=twe1VE) — mathfest.it/eqpass.html">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EqPass v2.2 (Equation Password PWA)">
+  <meta name="twitter:description" content="Memorable mathematical equation passwords (LHS = RHS) in an offline-ready PWA with single-language default, strength index, entropy, silent copy, and local temporary QR.">
+  <meta name="twitter:image" content="./eqpass-og.jpeg">
+  <meta name="twitter:image:alt" content="1=ONE EqPass — Equation Password Generator (4+4+4=twe1VE) — mathfest.it/eqpass.html">
+
+  <link rel="canonical" href="https://mathfest.it/eqpass.html">
+  <link rel="alternate" hreflang="x-default" href="https://mathfest.it/eqpass.html">
+  <link rel="alternate" hreflang="en" href="https://mathfest.it/eqpass.html?lang=en">
+  <link rel="alternate" hreflang="it" href="https://mathfest.it/eqpass.html?lang=it">
+  <link rel="alternate" hreflang="es" href="https://mathfest.it/eqpass.html?lang=es">
+  <link rel="alternate" hreflang="fr" href="https://mathfest.it/eqpass.html?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://mathfest.it/eqpass.html?lang=de">
+  <link rel="alternate" hreflang="pt" href="https://mathfest.it/eqpass.html?lang=pt">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+
+  <link rel="stylesheet" href="eqpass.css">
+  <script src="eqpass.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "EqPass",
+        "version": "2.2",
+        "url": "https://mathfest.it/eqpass.html",
+        "image": "./eqpass-og.jpeg",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and Service Worker support for offline PWA mode.",
+        "inLanguage": ["en", "it", "es", "fr", "de", "pt"],
+        "description": "Installable Progressive Web App generating memorable passwords formatted as true mathematical equalities (LHS = RHS) in single-language default or optional 2-language mixing, with strength index, estimated entropy, silent copy, and local temporary QR transfer.",
+        "author": [
+          { "@type": "Person", "name": "Irene" },
+          { "@type": "Person", "name": "Fabrizio", "url": "https://pivari.com" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="logo-badge" aria-hidden="true">1=ONE</div>
+        <h1 class="brand-title">
+          <span id="i18n-title">EqPass</span>
+          <span id="i18n-version-badge" class="version-pill">v2.2</span>
+          <span id="pwa-net-badge" class="net-pill online">Online</span>
+        </h1>
+      </div>
+      <p class="brand-subtitle">
+        <strong id="i18n-expansion">(Equation Password PWA)</strong> —
+        <span id="i18n-subtitle">Installable offline-ready PWA for memorable mathematical equations in your selected language (with optional 2-language mixing), strength index, detailed robustness breakdown, estimated entropy, silent copy, and local temporary QR transfer.</span>
+      </p>
+      <div class="header-actions">
+        <button type="button" id="btn-install-pwa" class="doc-btn install-btn" hidden>
+          <span aria-hidden="true">⬇</span>
+          <span id="i18n-install-btn">Install App</span>
+        </button>
+        <button type="button" id="btn-open-help" class="doc-btn">
+          <span aria-hidden="true">?</span>
+          <span id="i18n-help-btn">Help</span>
+        </button>
+        <button type="button" id="btn-open-doc" class="doc-btn">
+          <span id="i18n-doc-btn">Documentation</span>
+        </button>
+        <button type="button" id="btn-theme-toggle" class="theme-switch" role="switch" aria-checked="false">
+          <span id="i18n-theme-label">Theme</span>
+          <span class="theme-track" aria-hidden="true">
+            <span class="theme-thumb"></span>
+          </span>
+          <span id="i18n-theme-state" class="theme-state-text">Dark</span>
+        </button>
+        <nav class="lang-switcher" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <div>
+        <section class="card" aria-labelledby="sec-output-title">
+          <div class="section-title">
+            <span id="sec-output-title">Generated Password</span>
+            <span id="length-badge" class="length-pill">12 / 12</span>
+          </div>
+
+          <div class="password-box">
+            <div id="password-output" class="password-display" aria-live="polite">Three+threE=6</div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="btn-copy" class="btn btn-primary">
+              <span id="i18n-copy">Copy</span>
+            </button>
+            <button type="button" id="btn-silent-copy" class="btn btn-secondary">
+              <span id="i18n-silent-copy">Silent Copy</span>
+            </button>
+            <button type="button" id="btn-qr" class="btn btn-secondary">
+              <span id="i18n-qr">Temp QR</span>
+            </button>
+            <button type="button" id="btn-regenerate" class="btn btn-secondary">
+              <span id="i18n-regenerate">Generate New</span>
+            </button>
+            <button type="button" id="btn-multi" class="btn btn-ghost">
+              <span id="i18n-multi">+4 Variants</span>
+            </button>
+          </div>
+
+          <div id="pwa-update-banner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
+            <span id="pwa-update-text" class="pwa-update-text"></span>
+            <button type="button" id="btn-reload-pwa" class="mini-btn pwa-reload-btn">
+              <span id="i18n-reload-pwa">Reload now</span>
+            </button>
+          </div>
+
+          <div id="toast-message" class="toast" role="status" aria-live="polite"></div>
+
+          <div id="qr-panel" class="qr-panel" hidden>
+            <div class="qr-panel-header">
+              <span id="i18n-qr-title" class="qr-panel-title">Local Temporary QR (Zero Network)</span>
+              <span id="qr-countdown" class="qr-countdown">30s</span>
+            </div>
+            <div class="qr-canvas-wrap">
+              <canvas id="qr-canvas" width="210" height="210" aria-label="Temporary QR code for password"></canvas>
+            </div>
+            <p id="i18n-qr-hint" class="qr-hint">
+              Scan with your phone camera to transfer the password locally. Automatically expires and clears from screen.
+            </p>
+            <div class="qr-actions">
+              <button type="button" id="btn-qr-refresh" class="mini-btn">
+                <span id="i18n-qr-refresh">Reset Timer (30s)</span>
+              </button>
+              <button type="button" id="btn-qr-hide" class="mini-btn">
+                <span id="i18n-qr-hide">Hide QR</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="math-truth-banner" class="status-banner ok" style="margin-top: 0.7rem;">
+            <span id="math-truth-text">LHS = RHS Verified</span>
+            <span id="math-truth-detail">LHS=6 === RHS=6</span>
+          </div>
+
+          <div id="length-status" class="status-banner ok">
+            <span id="length-status-text">Exact target length matched</span>
+            <span id="length-diff-text">12 chars</span>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-block full-span">
+              <div class="length-header">
+                <label id="i18n-length-label" for="length-slider">Target length (min. 8)</label>
+                <div class="number-stepper">
+                  <button type="button" id="btn-dec" class="stepper-btn" aria-label="Decrease target length">−</button>
+                  <input type="number" id="length-number" min="8" max="32" value="12">
+                  <button type="button" id="btn-inc" class="stepper-btn" aria-label="Increase target length">+</button>
+                </div>
+              </div>
+              <input type="range" id="length-slider" min="8" max="32" value="12">
+            </div>
+
+            <div class="control-block full-span">
+              <div class="bilingual-row">
+                <label class="toggle-row" for="bilingual-toggle" style="margin: 0;">
+                  <input type="checkbox" id="bilingual-toggle">
+                  <span id="i18n-bilingual-label">Use 2 languages in generated equations</span>
+                </label>
+                <div class="second-lang-wrap">
+                  <label id="i18n-second-lang-label" for="second-lang-select">Second language (default: Italian when English is active):</label>
+                  <select id="second-lang-select" class="select-control" disabled>
+                    <option value="en">EN — English</option>
+                    <option value="it" selected>IT — Italiano</option>
+                    <option value="es">ES — Español</option>
+                    <option value="fr">FR — Français</option>
+                    <option value="de">DE — Deutsch</option>
+                    <option value="pt">PT — Português</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-block full-span">
+              <label class="toggle-row" for="highlight-toggle" style="margin: 0;">
+                <input type="checkbox" id="highlight-toggle" checked>
+                <span id="i18n-highlight-label">Highlight uppercase letters, digits & operators</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="sec-examples-title">
+          <div class="section-title">
+            <span id="sec-examples-title">Guided examples (click to try)</span>
+          </div>
+          <div id="examples-grid" class="examples-grid"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card" aria-labelledby="sec-strength-title">
+          <div class="section-title">
+            <span id="sec-strength-title">Strength Index & Estimated Entropy</span>
+          </div>
+          <div class="strength-box">
+            <div class="strength-top-row">
+              <span id="strength-rating-label" class="strength-rating strong">Strong</span>
+              <span id="strength-score-badge" class="strength-score-pill">Index: 68 / 100</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" id="strength-meter-bar">
+              <div id="strength-meter-fill" class="meter-fill strong" style="width: 68%;"></div>
+            </div>
+            <div class="entropy-metrics">
+              <div class="metric-chip">
+                <span id="i18n-est-entropy-label">Estimated entropy</span>
+                <strong id="est-entropy-val">~54.2 bit</strong>
+              </div>
+              <div class="metric-chip">
+                <span id="i18n-raw-entropy-label">Raw alphabet entropy</span>
+                <strong id="raw-entropy-val">79.2 bit</strong>
+              </div>
+              <div class="metric-chip">
+                <span id="i18n-pool-label">Character pool</span>
+                <strong id="pool-size-val">68</strong>
+              </div>
+              <div class="metric-chip">
+                <span id="i18n-struct-label">Equation factor</span>
+                <strong id="struct-factor-val">0.68×</strong>
+              </div>
+            </div>
+            <p id="i18n-entropy-note" class="entropy-note">
+              Conservative estimate: accounts for length, active character classes, and LHS = RHS equation structure.
+            </p>
+
+            <details id="robustness-details" class="robustness-details">
+              <summary class="robustness-summary">
+                <span id="i18n-rob-summary">Detailed robustness breakdown (length, sets, brute-force)</span>
+                <span class="robustness-chevron" aria-hidden="true">▸</span>
+              </summary>
+              <div class="robustness-body">
+                <!-- 1. Length breakdown -->
+                <div class="rob-block">
+                  <div class="rob-block-header">
+                    <span id="i18n-rob-len-title">1. Length Breakdown</span>
+                    <span id="rob-len-badge" class="rob-pill">12 chars · Good (10–13)</span>
+                  </div>
+                </div>
+
+                <!-- 2. Character sets breakdown -->
+                <div class="rob-block">
+                  <div class="rob-block-header">
+                    <span id="i18n-rob-sets-title">2. Character Sets</span>
+                    <span id="rob-pool-badge" class="rob-pill">Alphabet: 68</span>
+                  </div>
+                  <div class="charset-bar" aria-hidden="true">
+                    <div id="seg-lower" class="charset-seg lower" style="width: 58%;"></div>
+                    <div id="seg-upper" class="charset-seg upper" style="width: 17%;"></div>
+                    <div id="seg-digit" class="charset-seg digit" style="width: 8%;"></div>
+                    <div id="seg-special" class="charset-seg special" style="width: 17%;"></div>
+                  </div>
+                  <div class="charset-grid">
+                    <div class="charset-item">
+                      <span class="charset-label"><span class="charset-dot lower"></span><span id="i18n-set-lower">Lowercase (a–z)</span></span>
+                      <span id="val-set-lower" class="charset-val">7 (58%)</span>
+                    </div>
+                    <div class="charset-item">
+                      <span class="charset-label"><span class="charset-dot upper"></span><span id="i18n-set-upper">Uppercase (A–Z)</span></span>
+                      <span id="val-set-upper" class="charset-val">2 (17%)</span>
+                    </div>
+                    <div class="charset-item">
+                      <span class="charset-label"><span class="charset-dot digit"></span><span id="i18n-set-digit">Digits (0–9)</span></span>
+                      <span id="val-set-digit" class="charset-val">1 (8%)</span>
+                    </div>
+                    <div class="charset-item">
+                      <span class="charset-label"><span class="charset-dot special"></span><span id="i18n-set-special">Symbols (+−*/=)</span></span>
+                      <span id="val-set-special" class="charset-val">2 (17%)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Entropy model -->
+                <div class="rob-block">
+                  <div class="rob-block-header">
+                    <span id="i18n-rob-entropy-title">3. Estimated Entropy Model</span>
+                    <span id="rob-keyspace-badge" class="rob-pill">~2^54.2 keys</span>
+                  </div>
+                  <div id="rob-entropy-formula" class="entropy-formula-box">
+                    79.2 bit (raw) × 0.68 (LHS=RHS) = ~53.9 bit
+                  </div>
+                  <p id="i18n-rob-edu-note" class="entropy-edu-note">
+                    Educational note: raw entropy assumes uniform random characters; the equation factor discounts structural predictability of LHS = RHS arithmetic patterns.
+                  </p>
+                </div>
+
+                <!-- 4. Theoretical brute-force times -->
+                <div class="rob-block">
+                  <div class="rob-block-header">
+                    <span id="i18n-rob-bf-title">4. Theoretical Brute-Force Time (avg. 50% keyspace)</span>
+                  </div>
+                  <div class="bruteforce-table">
+                    <div class="bf-row">
+                      <div class="bf-scenario">
+                        <span id="i18n-bf-online" class="bf-name">Online throttled attack</span>
+                        <span class="bf-rate">100 guesses/sec (10²/s)</span>
+                      </div>
+                      <span id="val-bf-online" class="bf-time">—</span>
+                    </div>
+                    <div class="bf-row">
+                      <div class="bf-scenario">
+                        <span id="i18n-bf-gpu" class="bf-name">Single consumer GPU (fast hash)</span>
+                        <span class="bf-rate">10 billion guesses/sec (10¹⁰/s)</span>
+                      </div>
+                      <span id="val-bf-gpu" class="bf-time">—</span>
+                    </div>
+                    <div class="bf-row">
+                      <div class="bf-scenario">
+                        <span id="i18n-bf-cluster" class="bf-name">Multi-GPU cracking cluster</span>
+                        <span class="bf-rate">1 trillion guesses/sec (10¹²/s)</span>
+                      </div>
+                      <span id="val-bf-cluster" class="bf-time">—</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="sec-rules-title">
+          <div class="section-title">
+            <span id="sec-rules-title">Banking Rules & Verification</span>
+          </div>
+          <div class="checklist">
+            <div id="check-length" class="rule-pill passed">
+              <span class="rule-icon">✓</span>
+              <span id="i18n-rule-length">At least 8 characters</span>
+            </div>
+            <div id="check-upper" class="rule-pill passed">
+              <span class="rule-icon">✓</span>
+              <span id="i18n-rule-upper">At least 1 uppercase letter</span>
+            </div>
+            <div id="check-digit" class="rule-pill passed">
+              <span class="rule-icon">✓</span>
+              <span id="i18n-rule-digit">At least 1 digit</span>
+            </div>
+            <div id="check-special" class="rule-pill passed">
+              <span class="rule-icon">✓</span>
+              <span id="i18n-rule-special">At least 1 special character</span>
+            </div>
+            <div id="check-math" class="rule-pill passed">
+              <span class="rule-icon">✓</span>
+              <span id="i18n-rule-math">Exact equality (LHS = RHS)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="sec-explain-title">
+          <div class="section-title">
+            <span id="sec-explain-title">Your personal capitalization scheme</span>
+          </div>
+          <div class="explanation-box">
+            <div id="rule-explanation-text">
+              Every password is a <strong>strictly true mathematical equality (LHS = RHS)</strong> built exclusively with digits, spelled-out numbers, the 4 basic operations (<code>+</code>, <code>-</code>, <code>*</code>/<code>x</code>, <code>/</code>), and <code>=</code>.
+            </div>
+            <div id="active-scheme-badge" class="scheme-badge">Example scheme: First & last letter uppercase</div>
+            <ul id="segment-breakdown" class="breakdown-list"></ul>
+          </div>
+        </section>
+
+        <section id="candidates-card" class="card" aria-labelledby="sec-candidates-title" style="display: none;">
+          <div class="section-title">
+            <span id="sec-candidates-title">More generated variants</span>
+            <button type="button" id="btn-clear-candidates" class="mini-btn">
+              <span id="i18n-clear">Hide</span>
+            </button>
+          </div>
+          <div id="candidates-list" class="candidates-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <section class="card seo-overview-card" aria-labelledby="sec-about-eqpass">
+      <details open>
+        <summary id="sec-about-eqpass">
+          <span id="i18n-about-summary">About EqPass v2.2 — How Equation Passwords Work (SEO & AI Guide)</span>
+          <nav class="lang-switcher" aria-label="SEO guide language selector">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+            <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+          </nav>
+        </summary>
+        <div id="seo-overview-body" class="seo-overview-body"></div>
+      </details>
+    </section>
+
+    <footer class="app-footer">
+      <span id="i18n-footer-credit">Developed by Irene and Fabrizio</span> —
+      <a href="https://pivari.com" target="_blank" rel="noopener noreferrer">pivari.com</a>
+      <span aria-hidden="true"> · </span>
+      <span id="i18n-footer-version">EqPass v2.2</span>
+      <span aria-hidden="true"> — </span>
+      <a href="https://mathfest.it/eqpass.html" target="_blank" rel="noopener noreferrer">mathfest.it/eqpass.html</a>
+    </footer>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div id="help-modal" class="doc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+    <div class="doc-modal-dialog">
+      <div class="doc-modal-header">
+        <div>
+          <h2 id="help-modal-title" class="doc-modal-title">Quick Help — EqPass v2.2</h2>
+          <p id="help-modal-meta" class="doc-modal-meta">
+            Practical guide · <a href="https://mathfest.it/eqpass.html" target="_blank" rel="noopener noreferrer">https://mathfest.it/eqpass.html</a>
+          </p>
+        </div>
+        <button type="button" id="btn-close-help" class="mini-btn" aria-label="Close help">✕</button>
+      </div>
+      <div id="help-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTATION MODAL -->
+  <div id="doc-modal" class="doc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title" hidden>
+    <div class="doc-modal-dialog">
+      <div class="doc-modal-header">
+        <div>
+          <h2 id="doc-modal-title" class="doc-modal-title">EqPass v2.2 Documentation</h2>
+          <p id="doc-modal-meta" class="doc-modal-meta">
+            Version 2.2 · <a href="https://mathfest.it/eqpass.html" target="_blank" rel="noopener noreferrer">https://mathfest.it/eqpass.html</a>
+          </p>
+        </div>
+        <button type="button" id="btn-close-doc" class="mini-btn" aria-label="Close documentation">✕</button>
+      </div>
+      <div class="doc-lang-tabs" role="tablist" aria-label="Documentation language">
+        <button type="button" class="doc-lang-tab" role="tab" data-doc-lang="en" aria-selected="true">EN</button>
+        <button type="button" class="doc-lang-tab" role="tab" data-doc-lang="it" aria-selected="false">IT</button>
+        <button type="button" class="doc-lang-tab" role="tab" data-doc-lang="es" aria-selected="false">ES</button>
+        <button type="button" class="doc-lang-tab" role="tab" data-doc-lang="fr" aria-selected="false">FR</button>
+        <button type="button" class="doc-lang-tab" role="tab" data-doc-lang="de" aria-selected="false">DE</button>
+        <button type="button" class="doc-lang-tab" role="tab" data-doc-lang="pt" aria-selected="false">PT</button>
+      </div>
+      <div id="doc-modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>

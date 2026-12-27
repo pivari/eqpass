@@ -1,0 +1,36 @@
+{
+  "name": "EqPass — Equation Password Generator",
+  "short_name": "EqPass",
+  "description": "Generates memorable passwords formatted as true mathematical equalities (LHS = RHS) with strength index, estimated entropy, 2-language mixing, silent copy, and local temporary QR transfer.",
+  "start_url": "./eqpass.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "en",
+  "categories": ["security", "utilities", "education"],
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./eqpass-og.jpeg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "1=ONE EqPass — Equation Password Generator"
+    }
+  ]
+}

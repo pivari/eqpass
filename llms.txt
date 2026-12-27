@@ -1,0 +1,30 @@
+# EqPass v2.2 (Equation Password PWA)
+
+> EqPass is a client-side, offline-capable Progressive Web App (PWA) hosted at https://mathfest.it/eqpass.html that generates memorable passwords formatted as strictly true mathematical equalities (LHS = RHS) using digits, spelled-out number words, the four basic arithmetic operations (`+`, `-`, `*`/`x`, `/`), and `=`.
+
+EqPass runs 100% locally in the browser with zero network requests, zero telemetry, and zero credential persistence. By default, v2.2 generates equations in the single selected interface language (English default, or IT, ES, FR, DE, PT), with an optional toggle to mix two languages in the same equation.
+
+## Core Web Application & PWA Assets
+
+- [EqPass Web Application](https://mathfest.it/eqpass.html): Main entry point (`eqpass.html`), semantic HTML5 UI, JSON-LD `WebApplication` metadata, and multilingual `hreflang` links (`en`, `it`, `es`, `fr`, `de`, `pt`).
+- [Application Logic](https://mathfest.it/eqpass.js): Arithmetic tokenizer/evaluator (`LHS = RHS`), candidate generator, Shannon & structure-adjusted entropy calculator, brute-force estimator, and local zero-network Reed-Solomon QR matrix renderer (Versions 1–4, ECC L).
+- [Stylesheet](https://mathfest.it/eqpass.css): Responsive Dark/Light theme CSS (`#0b1020` / `#f8fafc`), syntax highlighting for uppercase letters, digits, and operators, and accessible modals.
+- [Web App Manifest](https://mathfest.it/manifest.webmanifest): Standalone PWA manifest (`display: standalone`, `start_url: ./eqpass.html`, `scope: ./`, icons, and wide screenshot).
+- [Service Worker](https://mathfest.it/sw.js): Versioned cache-first offline Service Worker (`eqpass-v2.2.0`) with automatic stale-cache cleanup and `SKIP_WAITING` update activation.
+
+## Technical & User Documentation (Multilingual Markdown in `docs/`)
+
+- [Main README (Language Index)](https://mathfest.it/README.md): Project overview and multilingual documentation index.
+- [English Manual](https://mathfest.it/docs/README.en.md): Complete technical and user guide in English covering expression syntax, Service Worker offline behavior, `manifest.webmanifest` structure, and practical use cases.
+- [Manuale Italiano](https://mathfest.it/docs/README.it.md): Guida tecnica e d'uso completa in italiano (sintassi delle espressioni, ciclo offline del Service Worker, struttura del manifest e casi d'uso).
+- [Manual en Español](https://mathfest.it/docs/README.es.md): Guía técnica y de uso completa en español.
+- [Manuel en Français](https://mathfest.it/docs/README.fr.md): Guide technique et d'utilisation complet en français.
+- [Deutsches Handbuch](https://mathfest.it/docs/README.de.md): Vollständiges technisches und Benutzerhandbuch auf Deutsch.
+- [Manual em Português](https://mathfest.it/docs/README.pt.md): Manual técnico e de utilização completo em português.
+
+## Key Technical Specifications
+
+- **Expression Grammar**: `<LHS> = <RHS>` where each side evaluates to the exact same integer under standard operator precedence (`*`, `x`, `/` before `+`, `-`; integer division only). Tokens are restricted to ASCII digits (`0-9`), spelled-out number words (`0`–`12`) in the active language(s), `+`, `-`, `*`/`x`, `/`, and `=`.
+- **Single-Language Default**: `state.bilingualEnabled = false` by default; equations use only the active language (`?lang=en|it|es|fr|de|pt` or UI switcher). Optional 2-language mixing combines primary and secondary language number words.
+- **Strength & Entropy Model**: Raw entropy $H_{raw} = L \cdot \log_2(N)$ discounted by structural factor $f \in [0.65, 0.82]$ ($f = 0.65$ single-language, $f = 0.72$ two-language, $+0.03$ when uppercase + digit + symbol are all present).
+- **Zero-Network Temporary QR**: Pure JavaScript QR encoder (Versions 1–4, Error Correction Level L, Mask 0) rendered to `<canvas>` with automatic 30-second countdown wipe.
